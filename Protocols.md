@@ -10,4 +10,8 @@ I think at this point we won't bother with a(lpha) and b(eta) suffixes.
 
 # Style Guide
 
-I trying to keep the code as clean as possible, before committing any code changes I run PyLint to flag any dubious syntax or variable naming. Other options would be to use Pycodestyle, but I've opted for PyLint as it's the default within Spyder.
+I'm trying to keep the code as clean as possible, before committing any code changes I run PyLint to flag any dubious syntax or variable naming. Other options would be to use Pycodestyle, but I've opted for PyLint as it's the default within Spyder.
+
+# Code development
+
+Any development, bug, update should be registered using the issue tracker. Assign the issue to the PyNEMO project (along with an issue type and assignee) and it will automatically appear on the [PyNEMO Project](https://github.com/users/jdha/projects/1) web page. When committing any code link the commit to the issue it address using the suggested [protocol](https://help.github.com/en/articles/closing-issues-using-keywords). If the commit is working towards closing an issue, please note the issue number in the commit message. Hopefully this will make the process more trackable.
