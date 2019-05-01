@@ -1,5 +1,5 @@
 # Contents
 
 * [Home](https://github.com/jdha/PyNEMO/wiki)
-* [Profiling]()
+* [Protocols](https://github.com/jdha/PyNEMO/wiki/Protocols)
 * [Benchmarking](https://github.com/jdha/PyNEMO/wiki/Benchmarking---Testing---Profiling)
