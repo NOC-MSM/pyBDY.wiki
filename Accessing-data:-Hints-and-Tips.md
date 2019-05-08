@@ -35,9 +35,39 @@ for y in {YEAR_START..YEAR_END}
   cd ../$y
   ym1=`expr $y - 1`
   yp1=`expr $y + 1`
-  ln -s ../$ym1/ORCA025-N206_$ym1\1231d05I.nc ORCA025-N206_$ym1\1231d05I.nc
-  ln -s ../$yp1/ORCA025-N206_$yp1\0105d05I.nc ORCA025-N206_$yp1\0105d05I.nc
+  ln -s ../$ym1/ORCA0083-N006_$ym1\1231d05T.nc ORCA0083-N006_$ym1\1231d05T.nc
+  ln -s ../$yp1/ORCA0083-N006_$yp1\0105d05T.nc ORCA0083-N006_$yp1\0105d05T.nc
 done
 ```
 
 This adds the 5 day mean files either side of the current year to allow PyNEMO to interpolate onto the start and end days of each year. 
+
+A simple NCML file can then be written for each year:
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<netcdf title="aggregation example" xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
+  <variable name="vozocrtx"  orgName="uo" />
+  <variable name="vomecrty" orgName="vo" />
+  <variable name="votemper" orgName="potemp" />
+  <variable name="vosaline" orgName="salin" />
+  <variable name="sossheig" orgName="ssh" />
+  <aggregation type="union" >
+     <netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
+        <aggregation type="joinExisting" dimName="time_counter" >
+           <scan location="/projectsa/Eurobasin/forcing/ocn/src/ORCA0083-N006/1980/"  regExp=".*d05U\.nc$" />
+        </aggregation>
+     </netcdf>
+     <netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
+        <aggregation type="joinExisting" dimName="time_counter" >
+           <scan location="/projectsa/Eurobasin/forcing/ocn/src/ORCA0083-N006/1980/"  regExp=".*d05V\.nc$" />
+        </aggregation>
+     </netcdf>
+     <netcdf xmlns="http://www.unidata.ucar.edu/namespaces/netcdf/ncml-2.2">
+        <aggregation type="joinExisting" dimName="time_counter" >
+           <scan location="/projectsa/Eurobasin/forcing/ocn/src/ORCA0083-N006/1980/"  regExp=".*d05T\.nc$" />
+        </aggregation>
+     </netcdf>
+  </aggregation>
+</netcdf>
+```
