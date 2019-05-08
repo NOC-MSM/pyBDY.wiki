@@ -1,5 +1,5 @@
 ************
-SSHFS & FUSE
+### SSHFS & FUSE
 ************
 
 *"This is a filesystem client based on the SSH File Transfer Protocol. Since most SSH servers already support this protocol it is very easy to set up: i.e. on the server side there's nothing to do”*
@@ -20,12 +20,10 @@ How do I use sshfs at NOC?
 A simple example to illustrate:
 
 In my :kbd:`.bashrc` I've set up an alias to mount and an alias to unmount the remote hector filesystem.
-
-.. code-block:: bash
-
+```
     alias mnt_rmt='sshfs user_id@supercomputer.ac.uk:/work /work/user_id/mount_points/supercomuter -o default_permissions,uid=19758, gid=18720, umask=022'
     alias umnt_rmt='fusermount -u /work/user_id/mount_points/supercomputer'
-
+```
 In mounting the filesystem you have to pass your user id (:kbd:`uid`) and group id (:kbd:`gid`). If you type :kbd:`id` on the command line you will be able to identify your :kbd:`uid` and :kbd:`gid`. You will then have to request that your :kbd:`uid` is added to the fusergroup (contact NOCL help desk).
 
 The directory :kbd:`/work/user_id/mount_points/supercomputer` is an empty directory that is created for the sole purpose of mounting the remote filesystem and should not be populated.
