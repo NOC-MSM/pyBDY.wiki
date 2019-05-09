@@ -15,13 +15,12 @@ From this directory run something like the following:
 
 for y in {YEAR_START..YEAR_END}
   do 
-  cd $y
+  cd $PATH_TO_REMOTE_DATA/$y
   mkdir $PATH_TO_LOCAL_DATA/$y
   for fn in *d05T.nc
     do
     ln -s $PATH_TO_REMOTE_DATA/$y/$fn $PATH_TO_LOCAL_DATA/$y/$fn
   done
-  cd ../
 done
 ```
 
